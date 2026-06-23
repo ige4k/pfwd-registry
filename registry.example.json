@@ -1,0 +1,7 @@
+{
+  "forwards": [
+    {"name": "eth-local", "port": 8545, "target": "127.0.0.1:8545", "note": "execution node"},
+    {"name": "eth-ws", "port": 8546, "target": "127.0.0.1:8546", "note": "websocket endpoint"},
+    {"name": "anvil", "port": 8547, "target": "127.0.0.1:8547", "note": "scratch chain"}
+  ]
+}
