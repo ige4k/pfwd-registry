@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../lib/pfwd_core.sh
+source "$SCRIPT_DIR/../lib/pfwd_core.sh"
+
+usage() {
+  cat <<'EOF'
+pfwd - track local port forwards in a JSON registry
+
+Usage:
+  pfwd add <name> <port> <target> [note]
+  pfwd list
+  pfwd check <port>
+  pfwd remove <name>
+  pfwd path
+
+Environment:
+  PFWD_REGISTRY  path to registry file
+EOF
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  add)
+    [[ $# -ge 4 && $# -le 5 ]] || { usage; exit 2; }
+    pfwd_add "$2" "$3" "$4" "${5:-}"
+    ;;
+  list)
+    [[ $# -eq 1 ]] || { usage; exit 2; }
+    pfwd_list
+    ;;
+  check)
+    [[ $# -eq 2 ]] || { usage; exit 2; }
+    pfwd_check "$2"
+    ;;
+  remove)
+    [[ $# -eq 2 ]] || { usage; exit 2; }
+    pfwd_remove "$2"
+    ;;
+  path)
+    [[ $# -eq 1 ]] || { usage; exit 2; }
+    pfwd_registry_path
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    usage
+    exit 2
+    ;;
+esac
